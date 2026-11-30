@@ -77,9 +77,9 @@ if exist "python_env\python.exe" (
 )
 
 :: 2. Download Python Embeddable (for runtime)
-echo %GREEN%[*]%RESET% [1/7] Downloading Python 3.13 Embeddable...
+echo %GREEN%[*]%RESET% [1/7] Downloading Python 3.14 Embeddable...
 if not exist "python_env" mkdir "python_env"
-curl -L --ssl-no-revoke "https://www.python.org/ftp/python/3.13.12/python-3.13.12-embed-amd64.zip" -o "python_embed.zip" --no-progress-meter %Q%
+curl -L --ssl-no-revoke "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip" -o "python_embed.zip" --no-progress-meter %Q%
 if errorlevel 1 (
     echo %RED%[!]%RESET% Error: Failed to download Python embeddable
     pause
@@ -88,7 +88,7 @@ if errorlevel 1 (
 
 :: 3. Download Python Full Installer (for dev files)
 echo %GREEN%[*]%RESET% [2/7] Downloading Python development files...
-curl -L --ssl-no-revoke https://www.python.org/ftp/python/3.13.12/python-3.13.12-amd64.zip -o python_full.zip --no-progress-meter %Q%
+curl -L --ssl-no-revoke https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.zip -o python_full.zip --no-progress-meter %Q%
 if errorlevel 1 (
     echo %RED%[!]%RESET% Error: Failed to download Python installer
     del "python_embed.zip" %Q%
